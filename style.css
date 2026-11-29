@@ -214,6 +214,7 @@ body {
   display: none !important;
 }
 
+/* エラー表示 */
 .error-card {
   background: #fff0f0;
   border: 1px solid #f2cccc;
@@ -229,7 +230,7 @@ body {
   line-height: 1.6;
 }
 
-/* 計算結果 */
+/* レジ金合計 */
 .summary-card {
   text-align: center;
   padding: 13px 10px 11px;
@@ -258,10 +259,13 @@ body {
   font-size: 11px;
 }
 
+/* 入力した金種：外側は白 */
 .entered-panel {
-  background: #f5f3f5;
+  background: #fff;
+  border-color: #eadde5;
 }
 
+/* 金種ごとの小ボックス：淡いグレー */
 .amount-list {
   display: grid;
   gap: 5px;
@@ -272,7 +276,8 @@ body {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  background: #fff;
+  background: #f7f6f8;
+  border: none;
   border-radius: 9px;
   padding: 9px 11px;
   min-height: 48px;
@@ -300,6 +305,7 @@ body {
   margin-top: 1px;
 }
 
+/* 今日の売上 */
 .sales-card {
   padding: 14px 16px;
   background: linear-gradient(115deg, #f1fbff, #fff);
@@ -324,6 +330,7 @@ body {
   color: #9b929c;
 }
 
+/* 売上として抜くお金 */
 .take-panel {
   background: #fff;
 }
@@ -345,6 +352,7 @@ body {
   font-size: 21px;
 }
 
+/* 明日の釣り銭 */
 .tomorrow-panel {
   background: linear-gradient(145deg, #fff, #fffdf6);
   border-color: #f2ead7;
@@ -359,7 +367,8 @@ body {
 }
 
 .tomorrow-list .amount-row {
-  border: 1px solid #f3eee4;
+  background: #f7f6f8;
+  border: none;
 }
 
 .warnings {
@@ -377,6 +386,7 @@ body {
   margin-bottom: 3px;
 }
 
+/* 閉店処理完了 */
 .complete-card {
   text-align: center;
   padding: 13px 10px;
@@ -415,6 +425,7 @@ footer {
   font-size: 11px;
 }
 
+/* PC表示 */
 @media (min-width: 600px) {
   body {
     padding: 16px 18px 35px;
