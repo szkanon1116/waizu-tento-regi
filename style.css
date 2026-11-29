@@ -3,10 +3,9 @@
 
 :root {
   --ink: #514956;
-  --muted: #9b929c;
-  --pink: #f3b9d3;
-  --pink-dark: #df8fb7;
-  --line: #f0e6ec;
+  --muted: #938995;
+  --pink: #f2b8d3;
+  --line: #eadde5;
   --page: #fff0f6;
 }
 
@@ -14,9 +13,13 @@
   box-sizing: border-box;
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
   margin: 0;
-  padding: 14px 10px 30px;
+  padding: 8px 8px 22px;
   background: var(--page);
   color: var(--ink);
   font-family: "Noto Sans JP", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -24,90 +27,80 @@ body {
 
 .app {
   width: 100%;
-  max-width: 560px;
+  max-width: 680px;
   margin: 0 auto;
 }
 
+/* タイトル */
 .app-header {
   display: flex;
+  justify-content: center;
   align-items: center;
-  gap: 9px;
-  padding: 1px 5px 15px;
+  padding: 12px 4px 15px;
+  text-align: center;
 }
 
-.brand-mark {
-  width: 29px;
-  height: 29px;
-  display: grid;
-  place-items: center;
-  background: #fff;
-  border-radius: 9px;
-  font-size: 17px;
-  box-shadow: 0 2px 7px #dcaac222;
-}
-
-.brand-copy h1 {
+.app-header h1 {
   margin: 0;
-  font-size: 16px;
-  line-height: 1.25;
+  color: #514956;
+  font-size: clamp(23px, 5.4vw, 31px);
+  line-height: 1.3;
   font-weight: 800;
+  letter-spacing: .02em;
 }
 
-.brand-copy span {
-  color: #d58daf;
-  font-size: 10px;
-  font-weight: 700;
-}
-
+/* 共通カード */
 .panel,
 .summary-card,
 .sales-card,
 .complete-card {
-  border-radius: 15px;
-  margin-bottom: 10px;
-  box-shadow: 0 2px 7px rgba(100, 72, 90, .09);
+  border-radius: 17px;
+  margin-bottom: 9px;
+  box-shadow: 0 3px 10px rgba(100, 72, 90, .09);
 }
 
 .panel {
   background: #fff;
-  border: 1px solid #f2e5ed;
-  padding: 13px;
+  border: 1px solid #f0e3eb;
+  padding: 16px;
 }
 
 .panel-title {
   display: flex;
   align-items: center;
-  gap: 7px;
-  margin-bottom: 8px;
+  gap: 9px;
+  margin-bottom: 9px;
 }
 
 .panel-title h2 {
   margin: 0;
-  font-size: 13px;
+  font-size: 18px;
+  line-height: 1.4;
   font-weight: 800;
 }
 
 .title-icon {
-  font-size: 15px;
+  font-size: 20px;
 }
 
 .description {
   color: #817782;
-  font-size: 10px;
-  line-height: 1.6;
-  margin: 0 0 10px;
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 0 0 12px;
 }
 
+/* 金種入力テーブル */
 .table-wrap {
-  overflow-x: auto;
+  overflow: hidden;
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 13px;
 }
 
 .money-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 15px;
 }
 
 .money-table thead {
@@ -115,46 +108,48 @@ body {
 }
 
 .money-table th {
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
   color: #776c77;
-  padding: 8px 6px;
+  padding: 12px 7px;
   text-align: center;
 }
 
 .money-table td {
-  padding: 5px 7px;
-  border-top: 1px solid #f2eaf0;
+  padding: 10px 8px;
+  border-top: 1px solid #eee4eb;
   text-align: right;
   white-space: nowrap;
 }
 
 .money-table td:first-child {
   text-align: center;
-  font-weight: 700;
+  font-weight: 800;
+  font-size: 15px;
 }
 
 .money-table td:last-child {
   color: #938995;
-  font-size: 10px;
+  font-size: 14px;
+  font-weight: 600;
 }
 
 .money-table input {
-  width: 58px;
-  height: 26px;
-  border: 1px solid #ead8e3;
-  border-radius: 8px;
+  width: clamp(72px, 19vw, 92px);
+  height: 42px;
+  border: 2px solid #eadce5;
+  border-radius: 11px;
   background: #fff;
   color: #514956;
   text-align: center;
-  font: 700 12px "Noto Sans JP", sans-serif;
+  font: 800 17px "Noto Sans JP", sans-serif;
   outline: none;
-  padding: 2px 4px;
+  padding: 3px 5px;
 }
 
 .money-table input:focus {
   border-color: #df9fbe;
-  box-shadow: 0 0 0 2px #fce8f1;
+  box-shadow: 0 0 0 3px #fce8f1;
 }
 
 .money-table input::-webkit-inner-spin-button {
@@ -165,51 +160,53 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
+/* 現在のレジ金 */
 .input-total {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background: #eef9fc;
-  border-radius: 9px;
-  padding: 9px 10px;
-  margin-top: 9px;
+  background: #eaf7fb;
+  border-radius: 11px;
+  padding: 12px 13px;
+  margin-top: 11px;
   color: #608092;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 14px;
+  font-weight: 800;
 }
 
 .input-total strong {
-  font-size: 16px;
+  font-size: 22px;
   color: #4c8298;
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .main-button {
   display: block;
   width: 100%;
-  margin-top: 10px;
+  margin-top: 11px;
   border: 0;
-  border-radius: 10px;
-  padding: 12px;
+  border-radius: 11px;
+  padding: 15px 12px;
   background: #f2b8d3;
   color: #79566a;
-  font: 800 12px "Noto Sans JP", sans-serif;
-  box-shadow: 0 3px 0 #e6a6c5;
+  font: 800 16px "Noto Sans JP", sans-serif;
+  box-shadow: 0 4px 0 #e6a6c5;
   cursor: pointer;
 }
 
 .main-button:active {
   transform: translateY(2px);
-  box-shadow: 0 1px 0 #e6a6c5;
+  box-shadow: 0 2px 0 #e6a6c5;
 }
 
 .clear-button {
   display: block;
-  margin: 8px auto 0;
+  margin: 9px auto 0;
   border: 0;
   background: transparent;
   color: #a69aa4;
-  font: 600 10px "Noto Sans JP", sans-serif;
+  font: 700 13px "Noto Sans JP", sans-serif;
   cursor: pointer;
 }
 
@@ -221,34 +218,35 @@ body {
   background: #fff0f0;
   border: 1px solid #f2cccc;
   border-radius: 13px;
-  padding: 13px;
-  margin: 0 0 10px;
+  padding: 14px;
+  margin: 0 0 9px;
   color: #a54f59;
-  font-size: 12px;
+  font-size: 14px;
 }
 
 .error-card p {
-  margin: 5px 0 0;
+  margin: 6px 0 0;
   line-height: 1.6;
 }
 
+/* 計算結果 */
 .summary-card {
   text-align: center;
-  padding: 14px 10px 12px;
+  padding: 13px 10px 11px;
   background: linear-gradient(110deg, #fff0f6, #f1fbff);
   border: 1px solid #f1e8ef;
 }
 
 .summary-label {
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
   color: #8e7d89;
 }
 
 .summary-card > strong {
   display: block;
-  font-size: 29px;
-  line-height: 1.35;
+  font-size: 34px;
+  line-height: 1.3;
   font-weight: 800;
   color: #554b58;
   font-variant-numeric: tabular-nums;
@@ -257,7 +255,7 @@ body {
 .summary-card > span {
   display: block;
   color: #a49aa4;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 .entered-panel {
@@ -275,13 +273,13 @@ body {
   justify-content: space-between;
   gap: 8px;
   background: #fff;
-  border-radius: 8px;
-  padding: 8px 9px;
-  min-height: 40px;
+  border-radius: 9px;
+  padding: 9px 11px;
+  min-height: 48px;
 }
 
 .amount-row .name {
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 800;
 }
 
@@ -291,38 +289,38 @@ body {
 
 .amount-row .count {
   display: block;
-  font-size: 10px;
-  font-weight: 700;
+  font-size: 13px;
+  font-weight: 800;
 }
 
 .amount-row .value {
   display: block;
   color: #958b96;
-  font-size: 9px;
+  font-size: 11px;
   margin-top: 1px;
 }
 
 .sales-card {
-  padding: 14px;
+  padding: 14px 16px;
   background: linear-gradient(115deg, #f1fbff, #fff);
   border: 1px solid #e7f1f5;
 }
 
 .sales-card .panel-title {
-  margin-bottom: 5px;
+  margin-bottom: 4px;
 }
 
 .sales-card > strong {
   display: block;
   color: #668b9b;
-  font-size: 25px;
+  font-size: 30px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
 
 .sales-card p {
   margin: 4px 0 0;
-  font-size: 9px;
+  font-size: 11px;
   color: #9b929c;
 }
 
@@ -331,20 +329,20 @@ body {
 }
 
 .take-total {
-  margin-top: 8px;
-  border-radius: 9px;
+  margin-top: 9px;
+  border-radius: 10px;
   background: #fff0f6;
-  padding: 10px;
+  padding: 11px 12px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  font-size: 10px;
+  font-size: 13px;
   font-weight: 800;
 }
 
 .take-total strong {
   color: #9b647f;
-  font-size: 17px;
+  font-size: 21px;
 }
 
 .tomorrow-panel {
@@ -355,8 +353,8 @@ body {
 .tomorrow-total {
   display: block;
   color: #9b803d;
-  font-size: 25px;
-  margin: 1px 0 9px;
+  font-size: 31px;
+  margin: 0 0 8px;
   font-weight: 800;
 }
 
@@ -366,12 +364,12 @@ body {
 
 .warnings {
   margin-top: 9px;
-  padding: 9px;
-  border-radius: 8px;
+  padding: 10px;
+  border-radius: 9px;
   background: #fff5dc;
   color: #8a7137;
-  font-size: 10px;
-  line-height: 1.7;
+  font-size: 12px;
+  line-height: 1.65;
 }
 
 .warnings strong {
@@ -381,73 +379,73 @@ body {
 
 .complete-card {
   text-align: center;
-  padding: 15px 10px;
+  padding: 13px 10px;
   background: #f0faf2;
   border: 1px solid #dcefe0;
   color: #63856a;
 }
 
 .complete-icon {
-  font-size: 21px;
-  margin-bottom: 3px;
+  font-size: 25px;
+  margin-bottom: 2px;
 }
 
 .complete-card strong {
   display: block;
-  font-size: 12px;
+  font-size: 15px;
 }
 
 .complete-card span {
   display: block;
   margin-top: 4px;
-  font-size: 9px;
+  font-size: 11px;
   color: #91a493;
 }
 
 .complete-card p {
   margin: 5px 0 0;
-  font-size: 9px;
+  font-size: 11px;
   color: #7e9a83;
 }
 
 footer {
   text-align: center;
-  padding: 5px;
+  padding: 4px;
   color: #c5aebb;
-  font-size: 9px;
+  font-size: 11px;
 }
 
 @media (min-width: 600px) {
   body {
-    padding: 28px 18px 45px;
+    padding: 16px 18px 35px;
   }
 
   .app-header {
-    padding-bottom: 18px;
+    padding: 15px 4px 18px;
   }
 
   .panel {
-    padding: 18px;
+    padding: 20px;
   }
 
   .money-table th {
-    padding: 11px;
+    padding: 14px 8px;
   }
 
   .money-table td {
-    padding: 8px;
+    padding: 12px 10px;
   }
 
   .money-table input {
-    width: 82px;
-    height: 31px;
+    width: 100px;
+    height: 46px;
   }
 
   .amount-list {
-    gap: 7px;
+    gap: 6px;
   }
 
   .amount-row {
-    padding: 10px 13px;
+    padding: 11px 13px;
   }
 }
