@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#fff0f6">
+  <title>和い寿 レジ締め｜店頭</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+
+    <header class="app-header">
+      <div class="brand-mark">💰</div>
+      <div class="brand-copy">
+        <h1>和い寿 レジ締め</h1>
+        <span>店頭版</span>
+      </div>
+    </header>
+
+    <section class="panel input-panel">
+      <div class="panel-title">
+        <span class="title-icon">🧾</span>
+        <h2>レジ金入力</h2>
+      </div>
+
+      <p class="description">
+        閉店時のレジ内の金種と枚数を入力してください。
+      </p>
+
+      <div class="table-wrap">
+        <table class="money-table">
+          <thead>
+            <tr>
+              <th>金種</th>
+              <th>枚数</th>
+              <th>金額</th>
+            </tr>
+          </thead>
+          <tbody id="moneyRows"></tbody>
+        </table>
+      </div>
+
+      <div class="input-total">
+        <span>現在のレジ金合計</span>
+        <strong id="currentTotal">0円</strong>
+      </div>
+
+      <button class="main-button" id="calculateBtn" type="button">
+        閉店処理スタート
+      </button>
+
+      <button class="clear-button" id="clearBtn" type="button">
+        入力をクリア
+      </button>
+    </section>
+
+    <section id="errorCard" class="error-card hidden" role="alert">
+      <strong>⚠️ 計算できませんでした</strong>
+      <p id="errorMessage"></p>
+    </section>
+
+    <section id="result" class="results hidden">
+
+      <section class="summary-card">
+        <div class="summary-label">💰 レジ金合計</div>
+        <strong id="registeredTotal">0円</strong>
+        <span id="inputTime">入力時刻 -</span>
+      </section>
+
+      <section class="panel entered-panel">
+        <div class="panel-title">
+          <span class="title-icon">🧾</span>
+          <h2>入力した金種</h2>
+        </div>
+        <div id="enteredList" class="amount-list"></div>
+      </section>
+
+      <section class="sales-card">
+        <div class="panel-title">
+          <span class="title-icon">📊</span>
+          <h2>今日の売上</h2>
+        </div>
+        <strong id="salesTotal">0円</strong>
+        <p>レジ金合計 − 明日の釣り銭50,000円</p>
+      </section>
+
+      <section class="panel take-panel">
+        <div class="panel-title">
+          <span class="title-icon">💸</span>
+          <h2>売上として抜くお金</h2>
+        </div>
+
+        <p class="description">
+          以下の金種を売上として回収してください。
+        </p>
+
+        <div id="takeList" class="amount-list"></div>
+
+        <div class="take-total">
+          <span>抜く金額合計</span>
+          <strong id="takeTotal">0円</strong>
+        </div>
+      </section>
+
+      <section class="panel tomorrow-panel">
+        <div class="panel-title">
+          <span class="title-icon">🌷</span>
+          <h2>明日の釣り銭</h2>
+        </div>
+
+        <strong class="tomorrow-total">50,000円</strong>
+
+        <div id="remainList" class="amount-list tomorrow-list"></div>
+
+        <div id="warnings" class="warnings hidden"></div>
+      </section>
+
+      <section class="complete-card">
+        <div class="complete-icon">✅</div>
+        <strong>閉店処理完了</strong>
+        <span id="completedTime">-</span>
+        <p>明日のレジ金は50,000円です</p>
+      </section>
+
+    </section>
+
+    <footer>和い寿 · 店頭レジ締め</footer>
+
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
